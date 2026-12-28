@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <color name="toolbar">@color/surface</color>
-  <color name="toolbar_text">#ff44464e</color>
-  <color name="toolbar_icon_tint">#ff44464e</color>
-  <color name="toolbar_secondary_text">#ff44464e</color>
+  <color name="toolbar_text">#ff0f3d33</color>
+  <color name="toolbar_icon_tint">#ff0f3d33</color>
+  <color name="toolbar_secondary_text">#ff0f3d33</color>
 
-  <color name="surface">#fffaf8f7</color>
-  <color name="accent_navy_gold">#ff1f6fb2</color>
+  <color name="surface">#fff3ead7</color>
+  <color name="accent_navy_gold">#ff0f3d33</color>
   <color name="secondary_dark_background">#ffffffff</color>
-  <color name="header_background">#dee2e6</color>
+  <color name="header_background">#ffe9dfc8</color>
   <color name="header_text_color">@color/sura_number_color</color>
   <color name="ripple_dark">#1f000000</color>
   <color name="title_color">#212529</color>
@@ -46,8 +46,7 @@
 
   <color name="icon_tint">#ff212529</color>
   <color name="indicator_color">@color/accent_color</color>
-  
-  
+
   <color name="snackbar_background_color">@color/download_button_background</color>
   <color name="overlay_panel">#dd000000</color>
   <color name="navbar_night_color">#ff000000</color>
