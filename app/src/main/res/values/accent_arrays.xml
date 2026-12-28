@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string-array name="accent_names" translatable="false">
+    <item>أخضر غامق</item>
+    <item>كحلي</item>
+    <item>عنابي</item>
+    <item>زيتوني</item>
+    <item>نحاسي</item>
+  </string-array>
+  <string-array name="accent_values" translatable="false">
+    <item>emerald</item>
+    <item>navy</item>
+    <item>maroon</item>
+    <item>olive</item>
+    <item>copper</item>
+  </string-array>
+</resources>
