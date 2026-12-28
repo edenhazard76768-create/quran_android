@@ -9,6 +9,7 @@ import com.quran.labs.androidquran.common.audio.util.AudioDecoderCapabilities
 import com.quran.labs.androidquran.core.worker.QuranWorkerFactory
 import com.quran.labs.androidquran.di.component.application.ApplicationComponent
 import com.quran.labs.androidquran.ui.deleteExpiredLogReports
+import com.quran.labs.androidquran.util.AccentManager
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.RecordingLogTree
 import com.quran.labs.androidquran.util.ThemeUtil
@@ -42,6 +43,7 @@ open class QuranApplication : Application(), QuranApplicationComponentProvider, 
     setupTimber()
     applicationComponent = initializeInjector()
     applicationComponent.inject(this)
+    AccentManager.init(this)
     quranSyncManager.startForegroundSync()
     initializeWorkManager()
     bookmarksWidgetSubscriber.subscribeBookmarksWidgetIfNecessary()
