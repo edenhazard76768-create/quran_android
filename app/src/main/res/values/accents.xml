@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Accent.Emerald" parent="">
+    <item name="quranAccent">#ff0f3d33</item>
+    <item name="colorAccent">#ff0f3d33</item>
+  </style>
+  <style name="Accent.Navy" parent="">
+    <item name="quranAccent">#ff1f6fb2</item>
+    <item name="colorAccent">#ff1f6fb2</item>
+  </style>
+  <style name="Accent.Maroon" parent="">
+    <item name="quranAccent">#ff6d1f33</item>
+    <item name="colorAccent">#ff6d1f33</item>
+  </style>
+  <style name="Accent.Olive" parent="">
+    <item name="quranAccent">#ff55602a</item>
+    <item name="colorAccent">#ff55602a</item>
+  </style>
+  <style name="Accent.Copper" parent="">
+    <item name="quranAccent">#ff8a4b25</item>
+    <item name="colorAccent">#ff8a4b25</item>
+  </style>
+</resources>
