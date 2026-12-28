@@ -16,7 +16,19 @@ enum class PageTheme(
   fun getDisplayName(context: Context): String = context.getString(nameRes)
 
   @ColorInt
-  fun backgroundColor(context: Context): Int = context.getColor(backgroundColorRes)
+  fun backgroundColor(context: Context): Int {
+    val prefs = context.getSharedPreferences(
+      context.packageName + "_preferences", Context.MODE_PRIVATE
+    )
+    return when (prefs.getString("appAccent", "emerald")) {
+      "emerald" -> 0xFFEEF6EF.toInt()
+      "navy" -> 0xFFEDF3FA.toInt()
+      "maroon" -> 0xFFFAEFF0.toInt()
+      "olive" -> 0xFFF3F1E1.toInt()
+      "copper" -> 0xFFFAF0E2.toInt()
+      else -> context.getColor(backgroundColorRes)
+    }
+  }
 
   companion object {
     @JvmStatic
