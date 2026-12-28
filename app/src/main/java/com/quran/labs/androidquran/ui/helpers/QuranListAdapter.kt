@@ -1,6 +1,7 @@
 package com.quran.labs.androidquran.ui.helpers
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.PorterDuff
 import android.util.SparseBooleanArray
 import android.view.LayoutInflater
@@ -39,6 +40,17 @@ class QuranListAdapter(
 
   private var touchListener: QuranTouchListener? = null
 
+  private val accentTint: Int = when (
+    context.getSharedPreferences(context.packageName + "_preferences", Context.MODE_PRIVATE)
+      .getString("appAccent", "emerald")
+  ) {
+    "navy" -> 0xFFEDF3FA.toInt()
+    "maroon" -> 0xFFFAEFF0.toInt()
+    "olive" -> 0xFFF3F1E1.toInt()
+    "copper" -> 0xFFFAF0E2.toInt()
+    else -> 0xFFEEF6EF.toInt()
+  }
+
   override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HeaderHolder {
     return when (viewType) {
       VIEW_TYPE_HEADER ->
@@ -57,6 +69,8 @@ class QuranListAdapter(
   }
 
   override fun onBindViewHolder(holder: HeaderHolder, position: Int) {
+    holder.itemView.backgroundTintMode = PorterDuff.Mode.MULTIPLY
+    holder.itemView.backgroundTintList = ColorStateList.valueOf(accentTint)
     when (getItemViewType(position)) {
       VIEW_TYPE_HEADER -> bindHeader(holder as NumberedHolder, position)
       VIEW_TYPE_ADD_HEADER -> bindAddHeader(holder as AddHeaderHolder, position)
