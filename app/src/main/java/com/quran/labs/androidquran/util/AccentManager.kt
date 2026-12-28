@@ -4,15 +4,20 @@ import android.app.Activity
 import android.app.Application
 import android.content.SharedPreferences
 import android.os.Bundle
+import androidx.appcompat.widget.Toolbar
 import androidx.preference.PreferenceManager
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.common.ui.core.QuranAccent
+import com.quran.labs.androidquran.ui.HomeScreen
+import com.quran.labs.androidquran.ui.QuranActivity
 
 object AccentManager : Application.ActivityLifecycleCallbacks,
   SharedPreferences.OnSharedPreferenceChangeListener {
 
   private const val KEY = "appAccent"
   private val activities = mutableSetOf<Activity>()
+  private var showHome = false
+  private var style = R.style.Accent_Emerald
 
   fun init(app: Application) {
     val prefs = PreferenceManager.getDefaultSharedPreferences(app)
@@ -20,8 +25,6 @@ object AccentManager : Application.ActivityLifecycleCallbacks,
     app.registerActivityLifecycleCallbacks(this)
     update(prefs)
   }
-
-  private var style = R.style.Accent_Emerald
 
   private fun update(prefs: SharedPreferences) {
     val (newStyle, accent) = when (prefs.getString(KEY, "emerald")) {
@@ -45,6 +48,19 @@ object AccentManager : Application.ActivityLifecycleCallbacks,
   override fun onActivityCreated(activity: Activity, state: Bundle?) {
     activities.add(activity)
     activity.theme.applyStyle(style, true)
+    if (activity is QuranActivity && state == null && activity.intent?.action == null) {
+      showHome = true
+    }
+  }
+
+  override fun onActivityResumed(activity: Activity) {
+    if (showHome && activity is QuranActivity) {
+      showHome = false
+      HomeScreen.show(activity) {
+        activity.findViewById<Toolbar>(R.id.toolbar)
+          .menu.performIdentifierAction(R.id.last_page, 0)
+      }
+    }
   }
 
   override fun onActivityDestroyed(activity: Activity) {
@@ -52,7 +68,6 @@ object AccentManager : Application.ActivityLifecycleCallbacks,
   }
 
   override fun onActivityStarted(activity: Activity) {}
-  override fun onActivityResumed(activity: Activity) {}
   override fun onActivityPaused(activity: Activity) {}
   override fun onActivityStopped(activity: Activity) {}
   override fun onActivitySaveInstanceState(activity: Activity, state: Bundle) {}
