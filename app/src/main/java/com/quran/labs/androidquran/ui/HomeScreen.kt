@@ -124,3 +124,4 @@ object HomeScreen {
     dialog.show()
   }
 }
+    card("اختبار التجويد") { TajweedPage.show(activity) }
