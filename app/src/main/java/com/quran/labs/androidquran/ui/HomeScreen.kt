@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.quran.labs.androidquran.QuranPreferenceActivity
 
@@ -17,6 +18,7 @@ object HomeScreen {
   private const val GOLD = 0xFFC9A24B.toInt()
 
   fun show(activity: QuranActivity, onContinue: () -> Unit) {
+    MemorizeTest.install(activity.application)
     val prefs = activity.getSharedPreferences(
       activity.packageName + "_preferences", Context.MODE_PRIVATE
     )
@@ -33,23 +35,23 @@ object HomeScreen {
     val column = LinearLayout(activity).apply {
       orientation = LinearLayout.VERTICAL
       layoutDirection = View.LAYOUT_DIRECTION_RTL
-      setPadding(dp(20), dp(56), dp(20), dp(32))
+      setPadding(dp(20), dp(48), dp(20), dp(32))
     }
     column.addView(TextView(activity).apply {
       text = "القرآن الكريم"
       textSize = 30f
       gravity = Gravity.CENTER
       setTextColor(accent)
-      setPadding(0, 0, 0, dp(24))
+      setPadding(0, 0, 0, dp(20))
     })
 
     fun card(title: String, action: () -> Unit): TextView {
       val view = TextView(activity).apply {
         text = title
-        textSize = 21f
+        textSize = 20f
         gravity = Gravity.CENTER
         setTextColor(0xFFFFFFFF.toInt())
-        setPadding(dp(16), dp(24), dp(16), dp(24))
+        setPadding(dp(16), dp(20), dp(16), dp(20))
         this.background = GradientDrawable().apply {
           setColor(accent)
           cornerRadius = dp(22).toFloat()
@@ -61,7 +63,7 @@ object HomeScreen {
         LinearLayout.LayoutParams.MATCH_PARENT,
         LinearLayout.LayoutParams.WRAP_CONTENT
       )
-      params.bottomMargin = dp(14)
+      params.bottomMargin = dp(12)
       column.addView(view, params)
       return view
     }
@@ -102,6 +104,11 @@ object HomeScreen {
     card("المصحف") { activity.jumpTo(1) }
     card("الفهرس") { dialog.dismiss() }
     card("خطة الختمة") { khatma() }
+    card("اختبار الحفظ") {
+      dialog.dismiss()
+      Toast.makeText(activity, "اختر السورة ثم اضغط: اختبر حفظك", Toast.LENGTH_LONG).show()
+    }
+    card("اختبار التجويد") { TajweedPage.show(activity) }
 
     fun turnLabel() =
       if (prefs.getBoolean("paperTurn", true)) "تقليب الورقة: يعمل" else "تقليب الورقة: متوقف"
@@ -124,4 +131,3 @@ object HomeScreen {
     dialog.show()
   }
 }
-    card("اختبار التجويد") { TajweedPage.show(activity) }
