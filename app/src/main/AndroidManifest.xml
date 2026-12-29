@@ -1,30 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          xmlns:tools="http://schemas.android.com/tools"
-  android:installLocation="auto">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:installLocation="auto">
 
   <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
   <uses-permission
       android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-      android:maxSdkVersion="29" />
+      android:maxSdkVersion="29"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.WAKE_LOCK"/>
-
-  <!-- foreground services need this when targeting Android 9+ (Api 28+) -->
   <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE"/>
-
-  <!-- required for posting notifications on Android 13+ (Api 33+) -->
   <uses-permission-sdk-23 android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+  <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
 
-  <!-- required for foreground service types on Android 14+ (Api 34+) -->
-  <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-  <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-
-  <!-- support chromebooks without touch screen -->
-  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-
-  <!-- support android tv -->
-  <uses-feature android:name="android.software.leanback" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
 
   <application
       android:banner="@mipmap/tv_banner"
@@ -54,12 +48,10 @@
         <category android:name="android.intent.category.LAUNCHER"/>
         <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
       </intent-filter>
-      <meta-data android:name="android.app.shortcuts"
-                 android:resource="@xml/shortcuts" />
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
     </activity>
 
-    <activity android:name=".ShortcutsActivity"
-              android:exported="true" />
+    <activity android:name=".ShortcutsActivity" android:exported="true"/>
     <activity
         android:name=".ui.whatsnew.AnnouncementActivity"
         android:theme="@style/QuranToolBarDayNight"
@@ -73,7 +65,8 @@
         android:name=".AboutUsActivity"
         android:theme="@style/QuranToolBarDayNight"
         android:exported="false"/>
-    <activity android:name=".HelpActivity"
+    <activity
+        android:name=".HelpActivity"
         android:theme="@style/QuranToolBarDayNight"
         android:exported="false"/>
     <activity
@@ -102,7 +95,6 @@
         android:theme="@style/QuranToolBarDayNight"
         android:configChanges="keyboardHidden|orientation|screenSize"
         android:exported="false"/>
-
     <activity
         android:name=".ui.BookmarkListActivity"
         android:theme="@style/QuranToolBarDayNight"
@@ -116,12 +108,11 @@
       <intent-filter>
         <action android:name="android.intent.action.SEARCH"/>
       </intent-filter>
-      <meta-data
-          android:name="android.app.searchable"
-          android:resource="@xml/searchable"/>
+      <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
     </activity>
 
-    <activity android:name=".QuranForwarderActivity"
+    <activity
+        android:name=".QuranForwarderActivity"
         android:taskAffinity=""
         android:theme="@android:style/Theme.NoDisplay"
         android:exported="true">
@@ -139,11 +130,9 @@
       </intent-filter>
     </activity>
 
-    <!-- declare the default searchable Activity for the whole app -->
     <meta-data
         android:name="android.app.default_searchable"
         android:value=".SearchActivity"/>
-    <!-- provides search suggestions for verses. -->
     <provider
         android:name=".data.QuranDataProvider"
         android:exported="false"
@@ -159,15 +148,15 @@
           android:resource="@xml/file_paths"/>
     </provider>
 
-    <receiver android:name="androidx.media.session.MediaButtonReceiver"
+    <receiver
+        android:name="androidx.media.session.MediaButtonReceiver"
         android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MEDIA_BUTTON"/>
       </intent-filter>
     </receiver>
 
-    <activity android:name=".QuranImportActivity"
-        android:exported="true">
+    <activity android:name=".QuranImportActivity" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.SEND"/>
         <category android:name="android.intent.category.DEFAULT"/>
@@ -175,10 +164,8 @@
       </intent-filter>
       <intent-filter>
         <action android:name="android.intent.action.VIEW"/>
-
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-
         <data android:scheme="file"/>
         <data android:host="*"/>
         <data android:mimeType="*/*"/>
@@ -189,7 +176,8 @@
       </intent-filter>
     </activity>
 
-    <activity android:name=".pageselect.PageSelectActivity"
+    <activity
+        android:name=".pageselect.PageSelectActivity"
         android:theme="@style/QuranToolBarDayNight"
         android:exported="false"/>
 
@@ -210,29 +198,25 @@
     <service
         android:name=".widget.BookmarksWidgetService"
         android:exported="false"
-        android:permission="android.permission.BIND_REMOTEVIEWS" />
+        android:permission="android.permission.BIND_REMOTEVIEWS"/>
 
-    <receiver android:name=".widget.BookmarksWidget"
-        android:exported="true">
+    <receiver android:name=".widget.BookmarksWidget" android:exported="true">
       <intent-filter>
-        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-        <action android:name="com.quran.labs.androidquran.UPDATE_LIST" />
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+        <action android:name="com.quran.labs.androidquran.UPDATE_LIST"/>
       </intent-filter>
-
       <meta-data
           android:name="android.appwidget.provider"
-          android:resource="@xml/bookmarks_widget_info" />
+          android:resource="@xml/bookmarks_widget_info"/>
     </receiver>
 
-    <receiver android:name=".widget.SearchWidget"
-        android:exported="true">
+    <receiver android:name=".widget.SearchWidget" android:exported="true">
       <intent-filter>
-        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
       </intent-filter>
-
       <meta-data
           android:name="android.appwidget.provider"
-          android:resource="@xml/search_widget_info" />
+          android:resource="@xml/search_widget_info"/>
     </receiver>
 
     <activity
@@ -240,19 +224,15 @@
         android:launchMode="singleInstance"
         android:exported="false"
         android:excludeFromRecents="true"
-        android:theme="@style/QuranDialog" />
+        android:theme="@style/QuranDialog"/>
 
-    <!-- support for app specific locales on Android 12 (32) and lower -->
     <service
         android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
         android:enabled="false"
         android:exported="false">
-      <meta-data
-          android:name="autoStoreLocales"
-          android:value="true" />
+      <meta-data android:name="autoStoreLocales" android:value="true"/>
     </service>
 
-    <!-- override WorkManager initialization, but keep androidx.startup for others -->
     <provider
         android:name="androidx.startup.InitializationProvider"
         android:authorities="${applicationId}.androidx-startup"
@@ -261,9 +241,7 @@
       <meta-data
           android:name="androidx.work.WorkManagerInitializer"
           android:value="androidx.startup"
-          tools:node="remove" />
+          tools:node="remove"/>
     </provider>
   </application>
 </manifest>
-  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
-  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
