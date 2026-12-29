@@ -43,13 +43,13 @@ object HomeScreen {
       setPadding(0, 0, 0, dp(24))
     })
 
-    fun card(title: String, action: () -> Unit) {
+    fun card(title: String, action: () -> Unit): TextView {
       val view = TextView(activity).apply {
         text = title
         textSize = 21f
         gravity = Gravity.CENTER
         setTextColor(0xFFFFFFFF.toInt())
-        setPadding(dp(16), dp(26), dp(16), dp(26))
+        setPadding(dp(16), dp(24), dp(16), dp(24))
         this.background = GradientDrawable().apply {
           setColor(accent)
           cornerRadius = dp(22).toFloat()
@@ -63,6 +63,7 @@ object HomeScreen {
       )
       params.bottomMargin = dp(14)
       column.addView(view, params)
+      return view
     }
 
     fun khatma() {
@@ -101,6 +102,15 @@ object HomeScreen {
     card("المصحف") { activity.jumpTo(1) }
     card("الفهرس") { dialog.dismiss() }
     card("خطة الختمة") { khatma() }
+
+    fun turnLabel() =
+      if (prefs.getBoolean("paperTurn", true)) "تقليب الورقة: يعمل" else "تقليب الورقة: متوقف"
+    val turn = card(turnLabel()) {}
+    turn.setOnClickListener {
+      prefs.edit().putBoolean("paperTurn", !prefs.getBoolean("paperTurn", true)).apply()
+      turn.text = turnLabel()
+    }
+
     card("الإعدادات") {
       dialog.dismiss()
       activity.startActivity(Intent(activity, QuranPreferenceActivity::class.java))
