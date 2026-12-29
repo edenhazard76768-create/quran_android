@@ -4,8 +4,11 @@ import android.app.Activity
 import android.app.Application
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.preference.PreferenceManager
+import androidx.viewpager.widget.ViewPager
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.common.ui.core.QuranAccent
 import com.quran.labs.androidquran.ui.HomeScreen
@@ -38,6 +41,27 @@ object AccentManager : Application.ActivityLifecycleCallbacks,
     QuranAccent.current = accent
   }
 
+  private fun findPager(view: View): ViewPager? {
+    if (view is ViewPager) return view
+    if (view is ViewGroup) {
+      for (i in 0 until view.childCount) {
+        findPager(view.getChildAt(i))?.let { return it }
+      }
+    }
+    return null
+  }
+
+  private val paperTurn = ViewPager.PageTransformer { page, position ->
+    val turning = position > 0f && position < 1f
+    page.alpha = if (position <= -1f || position >= 1f) 0f else 1f
+    page.translationX = if (position > -1f && position < 1f) -position * page.width else 0f
+    page.translationZ = if (turning) 1f else 0f
+    page.cameraDistance = 12000f * page.resources.displayMetrics.density
+    page.pivotX = page.width.toFloat()
+    page.pivotY = page.height / 2f
+    page.rotationY = if (turning) 90f * position else 0f
+  }
+
   override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) {
     if (key == KEY) {
       update(prefs)
@@ -59,6 +83,14 @@ object AccentManager : Application.ActivityLifecycleCallbacks,
       HomeScreen.show(activity) {
         activity.findViewById<Toolbar>(R.id.toolbar)
           .menu.performIdentifierAction(R.id.last_page, 0)
+      }
+    }
+    if (activity.javaClass.simpleName == "PagerActivity") {
+      val enabled = PreferenceManager.getDefaultSharedPreferences(activity)
+        .getBoolean("paperTurn", true)
+      val root = activity.window.decorView
+      root.post {
+        findPager(root)?.setPageTransformer(false, if (enabled) paperTurn else null)
       }
     }
   }
